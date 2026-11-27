@@ -14,7 +14,90 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      orders: {
+        Row: {
+          city: string
+          created_at: string
+          customer_name: string
+          customer_note: string
+          delivery_address: string
+          id: string
+          order_items: Json
+          payment_method: string
+          phone: string
+          status: string
+          subtotal_pkr: number | null
+        }
+        Insert: {
+          city: string
+          created_at?: string
+          customer_name: string
+          customer_note?: string
+          delivery_address: string
+          id?: string
+          order_items: Json
+          payment_method?: string
+          phone: string
+          status?: string
+          subtotal_pkr?: number | null
+        }
+        Update: {
+          city?: string
+          created_at?: string
+          customer_name?: string
+          customer_note?: string
+          delivery_address?: string
+          id?: string
+          order_items?: Json
+          payment_method?: string
+          phone?: string
+          status?: string
+          subtotal_pkr?: number | null
+        }
+        Relationships: []
+      }
+      products: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          image_url: string
+          is_active: boolean
+          name: string
+          price_100ml_pkr: number | null
+          price_50ml_pkr: number | null
+          scent_notes: string[]
+          slug: string
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string
+          description?: string
+          id?: string
+          image_url: string
+          is_active?: boolean
+          name: string
+          price_100ml_pkr?: number | null
+          price_50ml_pkr?: number | null
+          scent_notes?: string[]
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          image_url?: string
+          is_active?: boolean
+          name?: string
+          price_100ml_pkr?: number | null
+          price_50ml_pkr?: number | null
+          scent_notes?: string[]
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
