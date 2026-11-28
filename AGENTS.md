@@ -30,4 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Storefront architecture
-- Use TanStack file routes for storefront pages and server functions for Lovable Cloud data so the custom shopping flow shares a server-validated source of truth without Shopify.
+- Keep storefront pages in TanStack file routes, reusable storefront UI in `src/components/storefront`, and Lovable Cloud reads and order validation in `src/lib/*.functions.ts`; this keeps the custom shopping flow server-validated without Shopify.

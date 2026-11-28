@@ -10,6 +10,10 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { CartDrawer } from "@/components/storefront/CartDrawer";
+import { StorefrontFooter } from "@/components/storefront/StorefrontFooter";
+import { StorefrontHeader } from "@/components/storefront/StorefrontHeader";
+import { StorefrontProvider } from "@/components/storefront/StorefrontProvider";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -81,11 +85,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Suroor-e-Gulzar | Artisanal Perfumes" },
+      { name: "description", content: "Discover the Suroor-e-Gulzar perfume collection." },
+      { name: "author", content: "Suroor-e-Gulzar" },
+      { property: "og:title", content: "Suroor-e-Gulzar | Artisanal Perfumes" },
+      { property: "og:description", content: "Discover the Suroor-e-Gulzar perfume collection." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -95,6 +99,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -123,8 +130,12 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <StorefrontProvider>
+        <StorefrontHeader />
+        <main id="main-content"><Outlet /></main>
+        <StorefrontFooter />
+        <CartDrawer />
+      </StorefrontProvider>
     </QueryClientProvider>
   );
 }
